@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<script>
+    url=document.URL 
+    if (url.substr(0,5)=="http:") {
+	    document.location="https:"+url.substr(5)
+    }
+</script>
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js" integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj" crossorigin="anonymous"></script>
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rooty - Cryptos Empowering People and Communities</title>
+<meta name="description" content="A Decentralized Initiative of Crypto Enthusiasts">
+
+<link rel="icon" href="img/ico.png">
+<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" integrity="sha384-JcKb8q3iqJ61gNV9KGb8thSsNjpSL0n8PARn9HuZOnIxN0hoP+VmmDGMN5t9UJ0Z" crossorigin="anonymous">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.3/dist/leaflet.css" />
+
+<link href="css/style.css" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.9.6/lottie_canvas.min.js" integrity="sha512-89UesjjGg8z9yeEODKvql4RxpS1V1WF62R4sOqG3vf1lJb5fw3ol0R25T0RXZYbwBvtfq8IIky/fTSEQlXmLPA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.9.6/lottie.min.js" integrity="sha512-yAr4fN9WZH6hESbOwoFZGtSgOP+LSZbs/JeoDr02pOX4yUFfI++qC9YwIQXIGffhnzliykJtdWTV/v3PxSz8aw==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+<script src="https://unpkg.com/leaflet@1.3/dist/leaflet.js"></script>
+<script src="https://unpkg.com/leaflet-hash@0.2.1/leaflet-hash.js"></script>
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js" integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js" integrity="sha384-9/reFTGAW83EW2RDu2S0VKaIzap3H66lZH81PoYlFhbGU+6BZp6G7niu735Sk7lN" crossorigin="anonymous"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js" integrity="sha384-B4gt1jrGC7Jh4AgTPSdUtOBvfO8shuf57BaghqFfPlYxofvL8/KUEfYiJOMMV+rV" crossorigin="anonymous"></script>
+<script src="https://kit.fontawesome.com/83ed944f8d.js"></script>
+<script>
+	// construction of geodata; Initialisation of leaflet and popup content at bottom (#Leaflet)
+
+	QL='<i class="fa fa-quote-left fa-2x fa-pull-left fa-border" aria-hidden="true"></i>'
+	QR='<i class="fa fa-quote-right" aria-hidden="true"></i>'
+	CC_community=new Array();
+	CC_endorsement=new Array();
+	CC_icons=new Array();
+	CC_index=new Array();
+	CC_coins=new Map();
+	CC_community[0]={tikker:"EFL", tooltip:"Electronic Gulden (EFL)", marker:"marker-efl.png", lon:5.036230, lat:51.660520, link:"https://egulden.org", discord:"https://discord.gg/fj9Breyyc5", forum:"https://forum.e-gulden.org/", facebook:"https://www.facebook.com/EFLFoundation/", x:"https://twitter.com/eguldenfoundati", reddit:"https://www.reddit.com/r/eflfoundation", telegram:"https://t.me/joinchat/K5PBq1fK2nPX61j3MWuIAQ", wiki:"https://wiki.egulden.org/", medium:"https://medium.com/@egulden.org", contact:"support@egulden.org"};
+	CC_community[1]={tikker:"CESC", tooltip:"Cryptoescudo (CESC)", marker:"marker-cesc.png", lon:-9.135640, lat:38.707008, link:"https://cryptoescudo.pt/index-en.htm", youtube:"https://www.youtube.com/channel/UCp7tWeOWLIerPXaZKXZeGAg", x:"http://www.twitter.com/CryptoEscudo", facebook:"http://www.facebook.com/CryptoEscudo"};
+	CC_community[2]={tikker:"CDN", tooltip:"Canada ecoin (CDN)", marker:"marker-cdn.png", lon:-75.695, lat:45.424721, link:"https://canadaecoin.site", source:"https://github.com/Canada-eCoin/Canada-eCoin-qt", reddit:"https://www.reddit.com/r/OfficialCanadaeCoin/", bitcointalk:"https://bitcointalk.org/index.php?topic=1938324.0", discord:"https://discord.gg/whZ8gB5", x:"https://twitter.com/canadaecoin/", youtube:"https://www.youtube.com/channel/UCrb_30cLYDvuWjOuNLTwTLQ",facebook:"https://www.facebook.com/Canadaecoinofficial/"};
+	CC_community[3]={tikker:"RUBTC", tooltip:"Russian Bitcoin (RUBTC)", marker:"marker-rubtc.png", lon:37.6173, lat:55.755826, link:"https://nationalbitcoin.org/Manifesto.pdf", source:"https://github.com/nationalbitcoin/russianbitcoin/tree/master", contact:"https://gab.com/nationalbitcoin"};
+	CC_community[4]={tikker:"SLG", tooltip:"Sterlingcoin (SLG)", marker:"marker-slg.png", lon:0.1278, lat:51.5074, link:"https://sterlingcoin.org/", facebook:"https://facebook.com/sterlingcoinslg", x:"https://twitter.com/SterlingcoinSLG", source:"https://github.com/Sterlingcoin/", bitcointalk:"https://bitcointalk.org/index.php?topic=721936.0"};
+	CC_community[5]={tikker:"FJC", tooltip:"Fujicoin (FJC)", marker:"marker-fjc.png", lon:138.7277538, lat:35.3604051, link:"https://fujicoin.org/", bitcointalk:"https://bitcointalk.org/index.php?topic=644601", reddit:"https://new.reddit.com/r/fujicoin/", x:"https://twitter.com/FujiCoin", discord:"https://discord.com/invite/rXeBn99", source:"https://discord.com/invite/rXeBn99"};
+	CC_community[6]={tikker:"AUR", tooltip:"Auroracoin (AUR)", marker:"marker-aur.png", lon:-21.9925226, lat:64.1334231, link:"https://en.auroracoin.is/", facebook:"https://www.facebook.com/auroracoin.org/", x:"https://twitter.com/OfficialAUR", reddit:"https://www.reddit.com/r/auroracoin", source:"https://github.com/aurarad/auroracoin"};
+	CC_community[7]={tikker:"NESS", tooltip:"PrivateNess Network (NESS)", marker:"marker-ness.png", lon:-64.8880187, lat:32.3074785, link:"https://privateness.network/"};
+	CC_community[8]={tikker:"PAK", tooltip:"Pakcoin (PAK)", marker:"marker-pak.png", lon:66.8752763, lat:25.1935599, link:"https://pakcoin.io/", facebook:"https://facebook.com/pakcoinofficial", x:"https://twitter.com/pakcoinofficial"};
+	CC_community[9]={tikker:"DEM", tooltip:"Deutsche eMark (DEM)", marker:"marker-dem.png", lon:10.5278851, lat:52.2721924, link:"https://deutsche-emark.org", telegram:"https://t.me/elektromark", discord:"https://discord.com/invite/98nz7mP", source:"https://github.com/emarkproject/", instagram:"https://www.instagram.com/deutscheemark/", youtube:"https://www.youtube.com/@deutscheemark3893", x:"https://twitter.com/deutsche_emark"};
+	CC_community[10]={tikker:"BOLI", tooltip:"Bolivarcoin (BOLI)", marker:"marker-bolli.png", lon:-66.972767, lat:10.46855, link:"https://bolis.info", telegram:"https://t.me/bolivarcoinoficial", source:"https://github.com/BOLI-Project/BolivarCoin", instagram:"https://www.instagram.com/bolicoin/", youtube:"https://www.youtube.com/channel/UCl_ZxcbqqwPpXLY1XsGgp2A/", x:"https://twitter.com/BolivarCoin_XT"};
+	<!--ENDORSEMENTS-->
+
+	CC_sumlon=CC_sumlat=0;CC_minlon=CC_minlat=1000;CC_maxlon=CC_maxlat=-1000;
+	CC_participants="";
+	CC_community.forEach(CCf_statLand);
+	
+	function CCf_statLand(item, index) {
+		var c=CC_community[index];
+		CC_coins[c.tikker]=index;
+		CC_index[index]=item;
+	    CC_sumlon+=c.lon;CC_sumlat+=c.lat;
+	    if (CC_minlon>c.lon) {CC_minlon=c.lon;}
+	    if (CC_minlat>c.lat) {CC_minlat=c.lat;}
+	    if (CC_maxlon<c.lon) {CC_maxlon=c.lon;}
+	    if (CC_maxlat<c.lat) {CC_maxlat=c.lat;}
+		var marker="img/marker-"+c.tikker.toLowerCase()+".png";
+		CC_participants+="\t\t\t<span class='participants'><img src='"+marker+"' style='height:20px'><a role=button onclick=CCf_goto_coin('"+c.tikker+"')>"+c.tooltip+"</a></span>\n";
+	    CC_icons[index]= L.icon({iconUrl: '$marker',iconSize:[40,48],iconAnchor:[20,48],popupAnchor:[1,-34]});
+	}
+	function CCf_goto_coin(coin) {
+		var c=CC_community[CC_coins[coin]];
+		map.flyTo([c.lat,c.lon]);
+	}
+
+	function qr_endorse(nr) {
+		var endorsement=CC_endorsement[nr].split("|");
+		//document.getElementById("id_qr_endorsement").src=endorsement[1]
+		document.getElementById("id_endorsement").innerHTML=QL+endorsement[0]
+		document.getElementById("id_qr_endorsement_top").scrollIntoView()
+	}
+	
+</script>
+</head>
+
+<body>
+<!--Navigation -->
+<a id="menu-toggle" href="#" class="btn btn-dark btn-lg toggle">
+<span class="bar"></span>
+<span class="bar"></span>
+<span class="bar"></span>
+</a>
+<nav id="sidebar-wrapper">
+	<ul class="sidebar-nav">
+		<a id="menu-close" href="#" class="btn btn-light btn-lg pull-right toggle float-right"><span class="barx"><b>x</b></span></a>
+		<li class="sidebar-brand">
+			<a href="/" class="menuline">ROOTY</a>
+		</li>
+		<li>
+			<a href="#about" class="menuline">About</a>
+		</li>
+		<li>
+			<a href="#manifest" class="menuline">Manifest</a>
+		</li>
+		<li>
+			<a href="#who" class="menuline">Who</a>
+		</li>
+		<li>
+			<a href="#faq" class="menuline">FAQ</a>
+		</li>
+		<li>
+			<a href="#gadgets" class="menuline">Gadgets</a>
+		</li>
+		<li>
+			<a href="#endorsements" class="menuline">Endorsements</a>
+		</li>
+	</ul>
+</nav>
+
+<!-- HOME -->
+<header id="home" class="header">
+	<div class="text-vertical-center">
+		<div id=lottie style='max-height:500px;'></div>
+		<!--img src="img/communitycoins_logo.png" style='max-height:500px;'-->
+		<h1>ROOTY</h1>
+		<h2>Cryptos Empowering People and Communities</h2>
+		<h3>A Decentralized Initiative of Crypto Enthusiasts</h3>
+		<br>
+		<a href="#about" class="btn btn-dark btn-lg" id=learn_more>Learn More</a>
+	</div>
+</header>
+<script>
+var animation = bodymovin.loadAnimation({
+  container: document.getElementById('lottie'), // Required
+  path: 'cc.json', // Required
+  renderer: 'canvas', // Required
+  loop: true, // Optional
+  autoplay: true, // Optional
+  name: "Hello World", // Name for future reference. Optional.
+})
+</script>
+
+<!-- ABOUT -->
+<section id="about" class="about">
+<div class="container">
+	<div class="row">
+		<div class="col-lg-12 text-center">
+			<h2>About</h2>
+			<span class="center-line"></span>
+			<p class="lead"> We are a group of cryptocurrency enthusiasts with different initiatives for different communities and this is a starting point for joining our forces and cooperate.</p>
+
+			<p class="lead"><i> We think communitycoins are a special class of cryptocoins that are/should be driven by a community and are typical grassroots organisations, as opposed to centralised ICO's and institutional initiatives</i>.</p>
+		</div>
+	</div>
+</div>
+</section>
+
+<!-- MANIFEST -->
+<section id="manifest" class="manifest">
+<div class="container">
+	<div class="row">
+		<div class="col-lg-12 text-center">
+			<h2>Manifest (concept)</h2>
+			<span class="center-line"></span>
+			<div class="texto">
+				<h3>Decentralisation instead of globalisation</h3>
+				<p class="lead">
+Decentralisation and globalisation are not the same. They are each others opposite. Community coins is about decentralisation.
+				<p class="lead">
+Few things are certain about the future but some things are more certain than others. One  near certainty is that there is a limit to economic growth because of resource depletion. While the Club of Rome didn't add the biosphere and climate change into their equations "Limits to growth [1972]", later studies added these aspects to new models. Because humans seem to be addicted to economic growth, economic theorists came up with solutions: <mark>We must replace</mark> the linear attitude "Take, Make, Dispose" with a circular one: Ultimately achieve zero emission by recycling everything. Many frameworks have been constructed to achieve a sustainable circular economy: Systems Thinking, Biomimicry, Industrial ecology, Cradle to cradle, Blue Economy, The Biosphere Rules [<a href="https://en.wikipedia.org/wiki/Circular_economy">https://en.wikipedia.org/wiki/Circular_economy</a>].
+				<p class="lead">
+All these thoughts acknowledge one thing: <strong>DIVERSITY</strong> is a prime characteristic of resilient and sustainable systems. In this sense we should allow the global economy to be diverse and to <mark>anticipate local communities</mark> with their own values, economies and denominations. Sustainability is all about preserving local resources and local wealth. Globalisation is all about redistribution of local wealth and resources. When local economies thrive the global economy will become more sustainable.
+				<p class="lead">
+But what is happening? If you look around you diversity seems to be slowly disappearing. "Colour is fading,  the world is turning grey ...". Why would that be? Look at Globalisation. Globalisation has positive associations: disappearing borders, freedom to travel and to communicate, improved access to resources and knowledge. It is very clear these benefits have a cost associated: It ruins the environment and local economies, it leads to extreme specialisation and centralisation. It leads to "too big to fail" institutions, the disruption of free markets, over-regulation and ironically to less freedom for the individual. While the main benefit of globalisation seemed to be freedom,  the outcome is less freedom. And <mark>that is what cryptocurrency is all about</mark>: Arms in the arms race of freedom [<a href="https://www.mail-archive.com/cryptography@metzdowd.com/msg09971.html">https://www.mail-archive.com/cryptography@metzdowd.com/msg09971.html</a>]
+				<p class="lead">
+Community coins would perfectly fit in a future circular economy. Different communities represent economic diversity. 
+A single community coin would represent resource limitation within that community, but also independence from other economies. 
+If you invest in a currency that has a high adoption rate in a particular community then you are actually investing in that community.
+By funding, you become a stakeholder. But look at what currently happens. 
+Coinmarketcap.com is the most important resource for investors while marketcap (circulating supply*price) is a trivial valuation, especially for community coins.
+High is better is the main suggestion, but a community is a minority by definition while <mark>the community, or 
+let's say the purpose of a coin, is its core value</mark>. Community coins deserve a different ranking which we will develop.
+				<p class="lead">
+Look at what happens next. Coins are traded on exchanges. Exchanges represent a censored market, favouring big over small. 
+The business model of exchanges is to charge transaction fees, not to represent a free market. 
+Obviously coins that generate a large number of transactions remain listed and coins (read communities) 
+with a lower volume gradually get expelled. 
+It is only normal that coin emission and marketing is being "optimized" under the current market conditions. 
+Again, marketcap and volume are wrong incentives to rate community coins. 
+Indeed anyone can launch a coin and pretend to let it represent anything. 
+There is a need to compare and the goal of communitycoins.org is to <mark>find objective criteria and data</mark> for the public to rate the different initiatives.
+Although cryptocurrencies operate decentrally they have to be initialised once by someone. 
+Once founded it is up to the community to embrace it, taking over the shares of early adopters.
+				<p class="lead">
+A second goal of communitycoins.org is to serve as a decentralised initiative for community coins to join forces. 
+It is our belief that if cryptocurrency is part of a sustainable future economy then the economic landscape  will consist of community coins and very few coins that serve as a global reference.
+For now this requires belief in a future of thriving circular economies, loyalty of individuals to local communities and their conviction that small is beautiful. 
+This will contribute to the disruption of the current disastrous trend of centralisation. 
+It will require a better global representation of community cryptocurrencies and other business models for currency exchanges. 
+Of course it also requires better education of the public:  Cryptocurrencies are not about getting rich at the expense of others but about <mark>preservation of wealth and voluntary sharing it with others</mark>.
+
+			</div>
+		</div>
+	</div>
+
+	<div class="row">
+		<div class="col-lg-12"><p></p></div>
+	</div>
+
+</div>
+</section>
+
+<!-- WHO -->
+<section id="who" class="who">
+<div class="container">
+	<div class="row">
+		<div class="col-lg-12 text-center">
+			<h2>Who</h2>
+			<span class="center-line"></span>
+			<div id=map class="center-block map" style="height:500px"></div>
+		</div>
+		<div class="col-lg-12 col-lg-offset-2">
+<script>document.write(CC_participants);</script>
+		</div>
+	</div>
+</div>
+</section>
+
+<!-- FAQ-->
+<section id="faq" class="faq">
+    <div class="row">
+	<div class="col-lg-12 text-center" >
+	    <h2>FAQ</h2>
+	    <span class="center-line"></span>
+	</div>
+    </div>
+		
+<div class="container" id="accordion">
+<div id="accordion">
+    <div class="card">
+	<div class="card-header" id="heading1"> <!-- -->
+	    <h5 class="mb-0">
+	      <button class="btn btn-link" data-toggle="collapse" data-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+		What is Rooty?
+	      </button>
+	    </h5>
+	</div>
+
+	<div id="collapseOne" class="collapse show" aria-labelledby="headingOne" data-parent="#accordion">
+	    <div class="card-body">
+		<p class="lead">
+		"rooty" is a decentralised open source project and a common manifest of community coin initiators. 
+		<p class="lead">
+		While community coins are seperate initiatives, Rooty is a joint declaration of what cryptocurrency is about:
+		Arms in the arms race of freedom, challenging the monopoly of money creation and distribution.
+		<p class="lead">
+		Contributors are core-members of genuine community coin teams that underwrite this shared manifest. They are invited to collaborate at <a href="https://gitlab.com/c4319">our gitlab project.</a>
+	    </div>
+	</div>
+    </div>
+  
+    <div class="card">
+	<div class="card-header" id="heading2"> <!-- -->
+	    <h5 class="mb-0">
+	      <button class="btn btn-link" data-toggle="collapse" data-target="#collapsetwo" aria-expanded="false" aria-controls="collapsetwo">
+		What are community coins?
+	      </button>
+	    </h5>
+	</div>
+
+	<div id="collapsetwo" class="collapse" aria-labelledby="headingOne" data-parent="#accordion">
+	    <div class="card-body">
+		<p class="lead">
+		We are not sure yet. We think a community coin should be a true cryptocurrency with a local bias. The challenge of Rooty is to provide a mathematical definition.
+		Because anyone should be able to create a true cryptocurrency, a parallel definition is necessary to distinguish true from false.
+		Both definitions are the central part of Rooty, but currently the team is too small to declare "laws".
+		There should be ample room for opinion and discussion while the fabric of cryptocurrency is woven.
+		<p class="lead">					
+		A community is a group of people and almost always refers to geographical communities. 
+		Each community has social, cultural, environmental, economic and political dimensions. 
+		Each community has some form of governance and through separation of powers Montesquieu argued [1748] that a tripartite system [government, parliament, court] would bring an ideal balance of power to a community.
+		One flaw is the control over money.
+		Access to money means power and the control of its supply is an ultimate power that could never succesfully be balanced.
+		Until the arrival of cryptocurrencies.
+		With cryptocurrencies an individual no longer needs to delegate the power of money, because its posession is private and transfer between two individuals cannot be censored.
+		<p class="lead">					
+		When money behaves properly you can exchange available assets for available money and vise versa.
+		If the amount of money is fixed in a free market, the price of money offers all the flexibility necessary to represent scarcity.
+		Because people save money to be able to spend it later and because people cherish assets instead of wasting them the sound equation becomes [avalable supply] x price =
+		[available assets] x value. 
+		<p class="lead">
+		Once a cryptocurrency is defined its future supply is fixed and supply becomes a constant that cannot interfere with market functions.
+		This was the initial euphorea around Bitcoin until a new phenomenon became obvious: everybody could initiate new cryptocurrency to be mined by others 
+		and to be (initially) allocated as much as desired to specific purposes.
+		Another complication became apparent because the transaction capacity of a single cryptocurrency is limited to about one million transactions per day. 
+		Community coins are the natural solution to both challenges because communities are small networks by definition and aspects such as identity, reputation, trust, language and concentration all contribute to local adoption and remote aleniation.
+		<p class="lead">
+	    </div>
+	</div>
+    </div>
+
+    <div class="card">
+	<div class="card-header" id="heading3"> <!-- -->
+	    <h5 class="mb-0">
+	      <button class="btn btn-link collapsed" data-toggle="collapse" data-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+		Who can join?
+	      </button>
+	    </h5>
+	</div>
+	<div id="collapseThree" class="collapse" aria-labelledby="headingThree" data-parent="#accordion">
+	    <div class="card-body">
+		<p class="lead">
+
+		Again there is no easy answer.
+		The slogan of rooty is "cryptos empowering people and communities".
+		This is an indication of the purpose of community coins.
+		Ideally this purpose should be the true intention of those we invite.
+		It should be the intention of any team or individual that promotes a community coin.
+
+		<p class="lead">
+		With all your help this project will resolve more than satoshi's vision about liberty and the struggle against authoritarian control.
+		This project particulary adds local coherence to the landscape of cryptocurrency.
+		It wil also justify all the work that has already been done by hundreds of volunteers in the field of community coins.
+		We recognise that identity not only exists on the individual level
+		and we will demonstrate that communities exist because they are different.
+		By no means that prevents them to join forces and to cooperate.
+				
+	    </div>
+	</div>
+    </div>
+
+
+</div> <!-- accordeon -->
+</div>
+</section> 
+
+<!-- Gadgets -->
+<section id="gadgets" class="gadget">
+    <div class="row">
+	<div class="col-lg-12 text-center" >
+           <p class="lead">
+
+	    <h2>GADGETS</h2>
+	    <span class="center-line"></span>
+	</div>
+    </div>
+    <div class="row">
+	<div class="col-lg-12 col-lg-offset-2 text-center">
+	     <p class="lead">A marketing/branding service dedicated to communitycoins.
+            <p class="lead"><button type="button" class="btn btn-primary" data-toggle="modal" data-target="#myModal" >
+            	<h2 class=center>QR-code generator
+            </button>
+	</div>
+    </div>
+</section>
+<!-- Endorsements-->
+<section id="endorsements" class="gadget">
+    <div class="row">
+	<div class="col-lg-12 text-center" >
+           <p class="lead">
+
+	    <h2>ENDORSEMENTS</h2>
+	    <span class="center-line"></span>
+	</div>
+    </div>
+	<div class="col-lg-12 col-lg-offset-2 text-center">
+            <p class="lead">Endorsements of our manifest.
+		<p class="lead">
+		<button type="button" class="btn btn-primary btn-light" onclick='qr_endorse(2)'><img style='height:100px' src='img/qr-cdn.png'></button>
+		<button type="button" class="btn btn-primary btn-light" onclick='qr_endorse(6)'><img style='height:100px' src='img/qr-aur.png'></button>
+		<button type="button" class="btn btn-primary btn-light" onclick='qr_endorse(0)'><img style='height:100px' src='img/qr-efl.png'></button>
+		<button type="button" class="btn btn-primary btn-light" onclick='qr_endorse(7)'><img style='height:100px' src='img/qr-ness.png'></button>
+		<button type="button" class="btn btn-primary btn-light" onclick='qr_endorse(8)'><img style='height:100px' src='img/qr-pak.png'></button>
+		<button type="button" class="btn btn-primary btn-light" onclick='qr_endorse(4)'><img style='height:100px' src='img/qr-slg.png'></button>
+		<button type="button" class="btn btn-primary btn-light" onclick='qr_endorse(9)'><img style='height:90px' src='img/qr-dem.png'></button>
+		<button type="button" class="btn btn-primary btn-light" onclick='qr_endorse(10)'><img style='height:90px' src='img/qr-boli.png'></button>
+		<p class="lead" id=id_qr_endorsement_top>
+		<p class="lead"><img style='max-width:350px;max-height:350px' src=img/spacer.gif id=id_qr_endorsement>
+	</div>
+    <div class="row">
+	    <div class="col-2 col-lg-offset-2 text-center"></div>
+	    <div class="col-8 col-lg-offset-2 text-center">
+		<p class="lead" id=id_endorsement></p>
+	    </div>
+    </div>
+</section>
+
+
+
+<!-- FOOTER -->
+<footer>
+<section id="footer">
+<div class="container">
+	<div class="row">
+		<div class="col-lg-12 text-center">
+			<h4><strong>ROOTY</strong></h4>
+			<p class="lead">Cryptos Empowering People and Communities</p>
+			<p>Talk us or promote us at <a href="https://twitter.com/Communitycoins1">https://twitter.com/Communitycoins1</a></p>
+			<p>Get personal with us at <a href="https://t.me/communitycoins1">Telegram</a></p>
+			<p>Work with us at <a href="https://gitlab.com/groups/c4319">https://gitlab.com/groups/c4319</a></p>
+			<p class="text-muted">Copyright &copy; Rooty 2018-2024</p>
+		</div>
+	</div>
+</div>
+</section>
+</footer>
+<script>
+
+    // Closes the sidebar menu
+    $("#menu-close").click(function(e) {
+        e.preventDefault();
+        $("#sidebar-wrapper").toggleClass("active");
+    });
+
+    // Opens the sidebar menu
+    $("#menu-toggle").click(function(e) {
+        e.preventDefault();
+        $("#sidebar-wrapper").toggleClass("active");
+    });
+
+    // Closes the sidebar menu when element is clicked
+    $(".menuline").click(function(e) {
+        $("#sidebar-wrapper").toggleClass("active");
+	 var link=e.target.href.split('#');
+    });
+    $("#learn_more").click(function(e) {
+        e.preventDefault();
+        $("#sidebar-wrapper").toggleClass("active");
+    });
+
+
+</script>
+
+<script>
+    // initialize #Leaflet 
+
+    var map = L.map('map').setView([(CC_sumlat/5),(CC_sumlon/5)], 9);
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      minZoom: 4,
+      maxZoom: 20,
+      attribution: '&copy; <a href="https://openstreetmap.org/copyright">OpenStreetMap contributors</a> | Communitycoins united'
+    }).addTo(map);
+
+	CC_icons=new Array();
+	CC_markers=new Array();
+	CC_community.forEach(CCf_statIcons);
+	function CCf_statIcons(item, index) {
+		var c=CC_community[index];
+		var marker="img/marker-"+c.tikker.toLowerCase()+".png";
+		CC_icons[index]=L.icon({iconUrl: marker,iconSize:[40,48],iconAnchor:[20,48],popupAnchor:[1,-34]});
+	    CC_markers[index]=L.marker({lon:c.lon,lat:c.lat});
+	    CC_markers[index].on('click', function(e) {document.getElementById('ModalLongTitle').innerHTML=c.tooltip;document.getElementById('id_coin').innerHTML=document.getElementById('p_'+c.tikker).innerHTML ;$('#ModalLong').modal('show');});
+        CC_markers[index].setIcon(CC_icons[index]);
+		CC_markers[index].addTo(map);
+	    CC_markers[index].bindTooltip(c.tooltip);
+	}
+    CC_minlat-=2;CC_minlon-=2;CC_maxlat+=2;CC_maxlon+=2;
+	var bounds = [[CC_minlat,CC_minlon],[CC_maxlat, CC_maxlon]];
+	L.rectangle(bounds, {color: '#ff7800', weight: 1}).addTo(map);
+	map.fitBounds(bounds);
+</script>
+
+<div class="modal fade" id="ModalLong" tabindex="-1" role="dialog" aria-labelledby="exampleModalLongTitle" aria-hidden="true">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="ModalLongTitle"></h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body" id=id_coin>
+        ...
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div style='display:none'>
+<script>
+	// Construct popup content
+	CC_community.forEach(CCf_modal);
+	function CCf_modal(item, index) {
+		var c=CC_community[index];
+		document.write("<div id=p_"+c.tikker+">Website: <a class='community' href='"+c.link+"'>"+c.link+"</a>");
+		if (null!=c.source){document.write("<br>Source: <a class='community' href='"+c.source+"'>"+c.source+"</a>")}
+		if (null!=c.bitcointalk){document.write("<br>Bitcointalk: <a class='community' href='"+c.bitcointalk+"'>"+c.bitcointalk+"</a>")}
+		if (null!=c.forum){document.write("<br>Forum: <a class='community' href='"+c.forum+"'>"+c.forum+"</a>")}
+		if (null!=c.discord){document.write("<br>Discord: <a class='community' href='"+c.discord+"'>"+c.discord+"</a>")}
+		if (null!=c.telegram){document.write("<br>Telegram: <a class='community' href='"+c.telegram+"'>"+c.telegram+"</a>")}
+		if (null!=c.medium){document.write("<br>Medium: <a class='community' href='"+c.medium+"'>"+c.medium+"</a>")}
+		if (null!=c.wiki){document.write("<br>Wiki: <a class='community' href='"+c.wiki+"'>"+c.wiki+"</a>")}
+		if (null!=c.x){document.write("<br>X: <a class='community' href='"+c.x+"'>"+c.x+"</a>")}
+		if (null!=c.reddit){document.write("<br>Reddit: <a class='community' href='"+c.reddit+"'>"+c.reddit+"</a>")}
+		if (null!=c.instagram){document.write("<br>Instagram: <a class='community' href='"+c.instagram+"'>"+c.instagram+"</a>")}
+		if (null!=c.facebook){document.write("<br>Facebook: <a class='community' href='"+c.facebook+"'>"+c.facebook+"</a>")}
+		if (null!=c.wiki){document.write("<br>Wiki: <a class='community' href='"+c.wiki+"'>"+c.wiki+"</a>")}
+		if (null!=c.contact){document.write("<br>Contact: <a class='community' href='"+c.contact+"'>"+c.contact+"</a>")}
+		document.write("</div>");
+	}
+	// Start-focus on first member
+	CCf_goto_coin('EFL');
+</script>
+</div>
+
+<!-- The second Modal -->
+<div class="modal fade" id="myModal" aria-hidden="true">
+  
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+
+      <!-- Modal Header -->
+      <div class="modal-header">
+        <h4 class="modal-title">QR code generator</h4>
+        <button type="button" class="close" data-dismiss="modal">&times;</button>
+      </div>
+
+      <!-- Modal body -->
+      <div class="modal-body">
+			<div>
+			  <div>
+				<div class="input-group mb-3">
+				  <div class="input-group-prepend">
+					<span class="input-group-text" id="basic-addon1"><i class='fa fa-link'></i></span>
+				  </div>
+				  <select id=tikker>
+					<option>Available Symbols</option>
+<script>
+	// Construct available symbols
+	CC_community.forEach(CCf_modal);
+	function CCf_modal(item, index) {
+		var c=CC_community[index];
+		document.write("<option>"+c.tikker+"</option>");
+	}
+</script>
+				  </select>
+				</div>
+				<div class="input-group mb-3">
+				  <div class="input-group-prepend">
+					<span class="input-group-text" id="basic-addon1"><i class='fa fa-sticky-note'></i></span>
+				  </div>
+
+				  <input id=id_message type="text" class="form-control" placeholder="" aria-label="xxx" aria-describedby="basic-addon1">
+				</div>					
+			  </div>
+			</div>	  
+	  
+	  
+	</div>
+
+	<div>
+		<img id=id_qrcode src="img/spacer.gif">
+	</div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-success" id=id_generate disabled=disabled>Generate</button>
+        <button type="button" class="btn btn-danger" data-dismiss="modal">Cancel</button>
+      </div>
+
+<script>
+    $('#id_message').bind('blur keyup paste copy cut mouseup', function(e) {
+        if (document.getElementById("id_message").value.length>2) {document.getElementById("id_generate").disabled=false} else {document.getElementById("id_generate").disabled=true}
+    })
+
+    $('#tikker').bind('change', function(e) {
+        if (document.getElementById("tikker").value!="Available Symbols") {
+		document.getElementById("id_message").disabled=false
+	}
+    })
+
+    $('#tikker').bind('change', function(e) {
+        if (document.getElementById("tikker").value!="Available Symbols") {
+		document.getElementById("id_message").disabled=false
+	}
+    })
+    $("#id_generate").click(function(e) {
+	var ticker=document.getElementById("tikker").value
+       if (ticker=="Available Symbols") {ticker="cc";}
+	generateQR(ticker,document.getElementById("id_message").value)
+    });
+
+    var xmlhttp=false;
+    try {xmlhttp = new ActiveXObject("Msxml2.XMLHTTP");} catch (e) { try {xmlhttp = new ActiveXObject("Microsoft.XMLHTTP");}  catch (E) {xmlhttp = false;}}
+    if (!xmlhttp && typeof XMLHttpRequest!='undefined') {try {xmlhttp = new XMLHttpRequest();} catch (e) {xmlhttp=false;}}
+    if (!xmlhttp && window.createRequest) {try {xmlhttp = window.createRequest();} catch (e) {xmlhttp=false;}}
+
+    function generateQR(ticker,data) {
+        xmlhttp.open("GET","qr.php?ticker="+ticker+"&data="+data,true); 
+        xmlhttp.onreadystatechange=function() {if ((xmlhttp.readyState==4)) {
+	     document.getElementById("id_qrcode").src=xmlhttp.responseText
+        }}
+        xmlhttp.send(null);
+    }
+
+</script>
+
+
+    </div>
+  </div>
+</div>							
+
+</body>
+</html>
